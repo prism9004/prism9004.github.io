@@ -1,0 +1,1023 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hsck91仓库_影视资源归档_片单更新与条目解析</title>
+<meta name="description" content="hsck91仓库是一个影视资源归档与片单更新站，提供热门剧集条目、类型分类、更新动态、深度解析与消费指南，适合追剧用户与片单整理爱好者查阅。">
+<meta name="keywords" content="影视资源归档,剧集片单,更新动态,类型分类,追剧指南">
+<style>
+:root{
+  --bg:#0e1116;
+  --bg-soft:#151a22;
+  --panel:#1a212b;
+  --panel-2:#212a36;
+  --line:#2b3543;
+  --text:#e8edf4;
+  --text-dim:#9aa8ba;
+  --text-mute:#6f7d90;
+  --brand:#f0b429;
+  --brand-2:#ffd35c;
+  --accent:#4fc3a1;
+  --accent-2:#5aa9e6;
+  --danger:#e06c75;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow:0 8px 26px rgba(0,0,0,.35);
+  --max-w:1340px;
+  --ann-h:38px;
+  --head-h:64px;
+  --sticky:calc(var(--ann-h) + var(--head-h));
+  --gap:22px;
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;font-family:var(--font);background:
+    radial-gradient(1200px 500px at 15% -10%,rgba(240,180,41,.10),transparent 60%),
+    radial-gradient(900px 420px at 95% 0%,rgba(90,169,230,.10),transparent 55%),
+    var(--bg);
+  color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased;
+  font-size:15px;
+}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700;letter-spacing:.2px}
+p{margin:0 0 12px}
+a{color:inherit;text-decoration:none}
+ul,ol{margin:0 0 12px;padding-left:20px}
+img{display:block;max-width:100%}
+button{font-family:inherit}
+::selection{background:rgba(240,180,41,.35);color:#fff}
+:focus-visible{outline:2px solid var(--brand);outline-offset:3px;border-radius:4px}
+
+/* ===== 吸顶公告条 ===== */
+.announce{
+  position:sticky;top:0;z-index:60;height:var(--ann-h);
+  background:linear-gradient(90deg,#1f2733,#232c3a 45%,#1b2330);
+  border-bottom:1px solid var(--line);
+  display:flex;align-items:center;overflow:hidden;
+}
+.announce .wrap{width:100%;max-width:var(--max-w);margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:14px;font-size:12.5px;color:var(--text-dim)}
+.announce .tag{
+  flex:none;background:var(--brand);color:#1a1206;font-weight:800;font-size:11px;
+  padding:2px 8px;border-radius:20px;letter-spacing:.5px;
+}
+.announce .marq{overflow:hidden;white-space:nowrap;flex:1;mask-image:linear-gradient(90deg,transparent,#000 16px,#000 92%,transparent)}
+.announce .marq span{display:inline-block;padding-right:60px;animation:marq 32s linear infinite}
+.announce .marq b{color:var(--brand-2);font-weight:700}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.announce .marq span{animation:none}}
+
+/* ===== 吸顶页头 ===== */
+.site-head{
+  position:sticky;top:var(--ann-h);z-index:55;
+  background:rgba(14,17,22,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.site-head .wrap{
+  max-width:var(--max-w);margin:0 auto;padding:0 18px;height:var(--head-h);
+  display:flex;align-items:center;gap:18px;
+}
+.logo{display:flex;align-items:center;gap:10px;flex:none}
+.logo .mark{width:34px;height:34px;flex:none}
+.logo .txt{font-size:18px;font-weight:800;letter-spacing:.5px;color:#fff}
+.logo .txt em{font-style:normal;color:var(--brand)}
+.head-nav{display:flex;gap:4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.head-nav::-webkit-scrollbar{display:none}
+.head-nav a{
+  padding:7px 12px;border-radius:20px;font-size:13.5px;color:var(--text-dim);
+  white-space:nowrap;transition:.18s;border:1px solid transparent;
+}
+.head-nav a:hover{color:#fff;background:var(--panel-2);border-color:var(--line)}
+.head-tools{margin-left:auto;display:flex;align-items:center;gap:8px;flex:none}
+.search-box{position:relative}
+.search-box input{
+  width:190px;background:var(--panel);border:1px solid var(--line);color:var(--text);
+  border-radius:20px;padding:8px 14px 8px 34px;font-size:13px;transition:.2s;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);width:230px;background:#10151c}
+.search-box svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);opacity:.6}
+.btn-ghost{
+  border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+  padding:7px 13px;border-radius:20px;font-size:13px;cursor:pointer;transition:.18s;
+}
+.btn-ghost:hover{color:var(--brand-2);border-color:var(--brand)}
+.menu-toggle{display:none}
+
+/* ===== 通用容器 ===== */
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 18px}
+.section{padding:44px 0;scroll-margin-top:calc(var(--sticky) + 12px)}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px;flex-wrap:wrap}
+.section-head h2{font-size:21px;display:flex;align-items:center;gap:10px}
+.section-head h2::before{content:"";width:5px;height:20px;border-radius:3px;background:linear-gradient(180deg,var(--brand),var(--accent));display:inline-block}
+.section-head .sub{color:var(--text-mute);font-size:13px;max-width:640px}
+.section-head .more{font-size:13px;color:var(--brand-2);border-bottom:1px dashed rgba(240,180,41,.4);padding-bottom:2px}
+.section-head .more:hover{color:#fff;border-color:#fff}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;overflow:hidden;border-bottom:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(26,33,43,.75),rgba(14,17,22,.2));
+}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:52px 18px 56px}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--brand-2);
+  border:1px solid rgba(240,180,41,.35);background:rgba(240,180,41,.08);
+  padding:5px 12px;border-radius:20px;margin-bottom:18px;letter-spacing:.4px;
+}
+.hero-badge i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.hero h1{font-size:clamp(30px,4.4vw,50px);letter-spacing:1px;line-height:1.15}
+.hero h1 span{background:linear-gradient(100deg,var(--brand-2),var(--brand) 55%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{color:var(--text-dim);font-size:15.5px;margin:18px 0 24px;max-width:560px}
+.hero .lead strong{color:var(--text);font-weight:600}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{
+  background:linear-gradient(135deg,var(--brand),#e09a12);color:#1a1206;font-weight:800;
+  padding:11px 24px;border-radius:26px;font-size:14px;border:none;cursor:pointer;
+  box-shadow:0 6px 20px rgba(240,180,41,.28);transition:.2s;
+}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 10px 26px rgba(240,180,41,.4)}
+.btn-line{
+  border:1px solid var(--line);color:var(--text);padding:11px 24px;border-radius:26px;
+  font-size:14px;background:rgba(255,255,255,.03);transition:.2s;display:inline-block;
+}
+.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+.hero-stats{display:flex;gap:28px;margin-top:32px;flex-wrap:wrap}
+.hero-stats div{font-size:12px;color:var(--text-mute)}
+.hero-stats b{display:block;font-size:22px;color:#fff;font-weight:800;letter-spacing:.5px}
+.hero-visual{position:relative;min-height:320px}
+.shelf{position:relative;height:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;align-content:center}
+.shelf .card-v{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;
+  box-shadow:var(--shadow);transform:rotate(var(--r,0deg));transition:.3s;
+}
+.shelf .card-v:hover{transform:rotate(0) translateY(-4px);border-color:var(--brand)}
+.shelf .card-v img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.shelf .card-v:nth-child(1){--r:-3deg;margin-top:16px}
+.shelf .card-v:nth-child(2){--r:1deg;margin-top:-10px}
+.shelf .card-v:nth-child(3){--r:3deg;margin-top:22px}
+.shelf .card-v:nth-child(4){--r:2deg;grid-column:span 1}
+.shelf .card-v:nth-child(5){--r:-2deg}
+.shelf .card-v:nth-child(6){--r:4deg;margin-top:14px}
+.shelf::after{
+  content:"";position:absolute;inset:auto -6% -6% -6%;height:40%;
+  background:linear-gradient(180deg,transparent,rgba(14,17,22,.9));pointer-events:none;
+}
+
+/* ===== 三栏门户 ===== */
+.portal{display:grid;grid-template-columns:180px minmax(0,1fr) 250px;gap:var(--gap);align-items:start;padding-top:8px}
+.channel-rail{position:sticky;top:calc(var(--sticky) + 16px);background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px 12px}
+.channel-rail h2{font-size:13px;color:var(--text-mute);letter-spacing:1px;margin-bottom:12px;padding-left:8px;font-weight:600}
+.channel-rail ul{list-style:none;padding:0;margin:0}
+.channel-rail li a{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:9px 10px;border-radius:var(--radius-sm);font-size:13.5px;color:var(--text-dim);transition:.16s;
+}
+.channel-rail li a span{font-size:11px;color:var(--text-mute)}
+.channel-rail li a:hover,.channel-rail li a.active{background:var(--panel-2);color:var(--brand-2)}
+.channel-rail .rail-note{margin-top:14px;padding:12px 10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--text-mute);line-height:1.7}
+
+.side-rail{position:sticky;top:calc(var(--sticky) + 16px);display:flex;flex-direction:column;gap:16px}
+.side-card{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+.side-card h3{font-size:14px;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.side-card h3::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--brand)}
+.rank-list{list-style:none;margin:0;padding:0;counter-reset:rk}
+.rank-list li{counter-increment:rk;display:flex;gap:10px;padding:8px 0;border-bottom:1px dashed rgba(43,53,67,.7);font-size:13px}
+.rank-list li:last-child{border-bottom:none}
+.rank-list li::before{
+  content:counter(rk);flex:none;width:18px;height:18px;border-radius:5px;background:var(--panel-2);
+  color:var(--text-mute);font-size:11px;font-weight:800;display:grid;place-items:center;margin-top:2px;
+}
+.rank-list li:nth-child(1)::before{background:var(--brand);color:#1a1206}
+.rank-list li:nth-child(2)::before{background:#c9a227;color:#1a1206}
+.rank-list li:nth-child(3)::before{background:#a9821f;color:#1a1206}
+.rank-list a{color:var(--text-dim);line-height:1.5}
+.rank-list a:hover{color:var(--brand-2)}
+.rank-list .meta{display:block;font-size:11px;color:var(--text-mute);margin-top:2px}
+.update-flow{list-style:none;margin:0;padding:0;font-size:12.5px}
+.update-flow li{padding:7px 0 7px 14px;position:relative;color:var(--text-dim);border-bottom:1px dashed rgba(43,53,67,.55)}
+.update-flow li:last-child{border-bottom:none}
+.update-flow li::before{content:"";position:absolute;left:0;top:14px;width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.update-flow b{color:var(--text);font-weight:600}
+
+/* ===== 概览 ===== */
+.overview{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:26px 28px}
+.overview h2{font-size:19px;margin-bottom:14px}
+.overview p{color:var(--text-dim);font-size:14.2px}
+.overview .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.overview .kv div{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px 14px}
+.overview .kv b{display:block;font-size:17px;color:var(--brand-2)}
+.overview .kv span{font-size:11.5px;color:var(--text-mute)}
+
+/* ===== 精选卡片 ===== */
+.filter-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.chip{
+  border:1px solid var(--line);background:var(--panel);color:var(--text-dim);
+  padding:6px 15px;border-radius:20px;font-size:12.5px;cursor:pointer;transition:.16s;
+}
+.chip:hover{color:#fff;border-color:var(--text-mute)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#1a1206;font-weight:700}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.22s;
+}
+.card:hover{transform:translateY(-4px);border-color:rgba(240,180,41,.55);box-shadow:var(--shadow)}
+.card .cover{position:relative;overflow:hidden;background:var(--panel-2)}
+.card .cover img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3;transition:.4s}
+.card:hover .cover img{transform:scale(1.05)}
+.card .score{
+  position:absolute;top:8px;right:8px;background:rgba(14,17,22,.86);backdrop-filter:blur(6px);
+  color:var(--brand-2);font-size:12px;font-weight:800;padding:2px 8px;border-radius:14px;
+  border:1px solid rgba(240,180,41,.4);
+}
+.card .body{padding:13px 14px 15px;display:flex;flex-direction:column;flex:1}
+.card .type{font-size:11px;color:var(--accent);letter-spacing:.5px;margin-bottom:5px;font-weight:600}
+.card h3{font-size:15px;margin-bottom:7px;line-height:1.4}
+.card h3 a:hover{color:var(--brand-2)}
+.card .desc{font-size:12.5px;color:var(--text-dim);line-height:1.65;flex:1;margin-bottom:10px}
+.card .tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.card .tags span{font-size:11px;color:var(--text-mute);background:var(--panel-2);padding:1px 7px;border-radius:10px;border:1px solid var(--line)}
+.card .foot{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--text-mute);border-top:1px dashed var(--line);padding-top:9px}
+.card .foot b{color:var(--brand-2);font-weight:700}
+.empty-tip{display:none;padding:34px;text-align:center;color:var(--text-mute);border:1px dashed var(--line);border-radius:var(--radius);font-size:14px;background:var(--bg-soft)}
+
+/* ===== 更新动态 ===== */
+.update-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;list-style:none;padding:0;margin:0}
+.update-list li{
+  display:flex;gap:12px;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:var(--radius-sm);padding:13px 15px;transition:.18s;
+}
+.update-list li:hover{border-color:rgba(79,195,161,.5);background:var(--panel)}
+.update-list .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-top:8px;box-shadow:0 0 8px rgba(79,195,161,.6)}
+.update-list .t{font-size:13.5px;font-weight:600;color:var(--text)}
+.update-list .t small{display:block;font-weight:400;font-size:12px;color:var(--text-mute);margin-top:3px}
+.update-list .time{flex:none;font-size:11px;color:var(--text-mute);margin-left:auto;align-self:flex-start}
+
+/* ===== 分类入口 ===== */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px}
+.cat-card{
+  background:linear-gradient(155deg,var(--panel),var(--bg-soft));border:1px solid var(--line);
+  border-radius:var(--radius);padding:18px;transition:.2s;position:relative;overflow:hidden;
+}
+.cat-card::after{
+  content:"";position:absolute;right:-24px;bottom:-24px;width:80px;height:80px;border-radius:50%;
+  background:radial-gradient(circle,rgba(240,180,41,.16),transparent 70%);
+}
+.cat-card:hover{border-color:var(--brand);transform:translateY(-3px)}
+.cat-card h3{font-size:15px;margin-bottom:6px}
+.cat-card p{font-size:12px;color:var(--text-mute);margin:0}
+.cat-card .cnt{font-size:11px;color:var(--brand-2);margin-top:10px;display:block}
+
+/* ===== 深度解析 ===== */
+.reading{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:30px 32px}
+.reading h2{font-size:21px;margin-bottom:8px}
+.reading .meta{font-size:12px;color:var(--text-mute);margin-bottom:20px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.reading h3{font-size:16px;margin:24px 0 10px;color:var(--brand-2);display:flex;align-items:center;gap:9px}
+.reading h3::before{content:"";width:12px;height:2px;background:var(--brand);border-radius:2px}
+.reading p{color:var(--text-dim);font-size:14.3px;line-height:1.85}
+.reading ul{color:var(--text-dim);font-size:14px}
+.reading li{margin-bottom:6px}
+.reading li b{color:var(--text)}
+
+/* ===== 指南步骤 ===== */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:st}
+.step{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px;position:relative}
+.step::before{
+  counter-increment:st;content:"0" counter(st);position:absolute;top:14px;right:16px;
+  font-size:26px;font-weight:900;color:rgba(240,180,41,.18);letter-spacing:-1px;
+}
+.step h3{font-size:14.5px;margin-bottom:8px;color:var(--text)}
+.step p{font-size:12.8px;color:var(--text-dim);margin:0;line-height:1.7}
+
+/* ===== FAQ ===== */
+.faq-list{display:flex;flex-direction:column;gap:10px}
+details{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);overflow:hidden;transition:.18s}
+details[open]{border-color:rgba(240,180,41,.45);background:var(--panel)}
+summary{
+  cursor:pointer;padding:15px 46px 15px 18px;font-size:14.5px;font-weight:600;position:relative;list-style:none;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+  font-size:20px;color:var(--brand);font-weight:400;line-height:1;
+}
+details[open] summary::after{content:"−"}
+details .ans{padding:0 18px 16px;font-size:13.5px;color:var(--text-dim);line-height:1.8}
+
+/* ===== 评论 ===== */
+.comment-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.cmt{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius-sm);padding:15px 16px;display:flex;flex-direction:column;gap:8px}
+.cmt .who{display:flex;align-items:center;gap:9px}
+.cmt .av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:800;color:#10151c;flex:none}
+.cmt .name{font-size:13px;font-weight:600;color:var(--text)}
+.cmt .on{font-size:11px;color:var(--text-mute)}
+.cmt p{font-size:12.8px;color:var(--text-dim);margin:0;line-height:1.7}
+.cmt .like{font-size:11px;color:var(--text-mute);margin-top:auto}
+.cmt .like b{color:var(--brand-2)}
+
+/* ===== 资讯 ===== */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+.news{display:flex;gap:14px;background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
+.news:hover{border-color:rgba(90,169,230,.5);transform:translateY(-2px)}
+.news img{width:120px;min-height:100%;object-fit:cover;flex:none;aspect-ratio:3/4}
+.news .nbody{padding:14px 14px 14px 0;display:flex;flex-direction:column;gap:6px}
+.news .date{font-size:11px;color:var(--accent-2);letter-spacing:.5px}
+.news h3{font-size:14px;line-height:1.45}
+.news h3 a:hover{color:var(--brand-2)}
+.news p{font-size:12.2px;color:var(--text-mute);margin:0;line-height:1.65}
+
+/* ===== 相关推荐标签 ===== */
+.rel-tags{display:flex;flex-wrap:wrap;gap:10px}
+.rel-tags a{
+  display:inline-flex;align-items:center;gap:7px;background:var(--bg-soft);border:1px solid var(--line);
+  border-radius:20px;padding:8px 16px;font-size:13px;color:var(--text-dim);transition:.18s;
+}
+.rel-tags a:hover{border-color:var(--brand);color:var(--brand-2);background:var(--panel)}
+.rel-tags a span{font-size:11px;color:var(--text-mute)}
+
+/* ===== 时间线 ===== */
+.timeline{position:relative;padding-left:26px;list-style:none;margin:0}
+.timeline::before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--brand),var(--accent),transparent)}
+.timeline li{position:relative;padding:0 0 20px 6px}
+.timeline li::before{content:"";position:absolute;left:-24px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--bg);border:2px solid var(--brand)}
+.timeline .d{font-size:11.5px;color:var(--brand-2);letter-spacing:.6px;font-weight:700}
+.timeline h4{font-size:14px;margin:3px 0 4px}
+.timeline p{font-size:12.5px;color:var(--text-mute);margin:0}
+
+/* ===== 页尾 ===== */
+.site-foot{border-top:1px solid var(--line);background:linear-gradient(180deg,var(--bg-soft),#0b0e13);margin-top:30px;padding:44px 0 26px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.foot-brand .logo{margin-bottom:12px}
+.foot-brand p{font-size:12.5px;color:var(--text-mute);line-height:1.8;max-width:280px}
+.foot-col h4{font-size:13px;margin-bottom:12px;color:var(--text)}
+.foot-col ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px}
+.foot-col a{font-size:12.5px;color:var(--text-mute)}
+.foot-col a:hover{color:var(--brand-2)}
+.foot-bottom{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--text-mute)}
+
+/* ===== 响应式 ===== */
+@media (max-width:1024px){
+  .portal{grid-template-columns:minmax(0,1fr) 260px}
+  .channel-rail{position:static;grid-column:1/-1;order:-1;padding:12px}
+  .channel-rail ul{display:flex;flex-wrap:wrap;gap:6px}
+  .channel-rail h2{display:none}
+  .channel-rail li a{padding:6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:20px;font-size:12.5px}
+  .channel-rail li a span{display:none}
+  .channel-rail .rail-note{display:none}
+  .hero .wrap{grid-template-columns:1fr;gap:26px}
+  .hero-visual{min-height:220px;max-width:460px}
+  .overview .kv{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:740px){
+  :root{--ann-h:34px;--head-h:58px}
+  .head-nav{display:none}
+  .head-nav.open{
+    display:flex;position:absolute;top:100%;left:0;right:0;background:var(--bg-soft);
+    border-bottom:1px solid var(--line);padding:10px 14px;flex-wrap:wrap;gap:6px;box-shadow:var(--shadow);
+  }
+  .menu-toggle{display:inline-block}
+  .search-box input{width:130px}
+  .search-box input:focus{width:150px}
+  .site-head .wrap{position:relative;gap:10px}
+  .portal{grid-template-columns:1fr}
+  .side-rail{position:static;flex-direction:column}
+  .channel-rail{grid-column:auto}
+  .hero .wrap{padding:34px 18px 40px}
+  .hero h1{font-size:30px}
+  .hero-stats{gap:18px}
+  .section{padding:32px 0}
+  .reading{padding:22px 18px}
+  .card-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:12px}
+  .card .desc{font-size:12px}
+  .news{flex-direction:column}
+  .news img{width:100%;aspect-ratio:16/9}
+  .news .nbody{padding:0 14px 14px}
+  .update-list{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:22px}
+  .cat-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:400px){
+  .cat-grid{grid-template-columns:1fr}
+  .card-grid{grid-template-columns:1fr 1fr}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶公告条 -->
+<div class="announce" role="region" aria-label="更新公告">
+  <div class="wrap">
+    <span class="tag">归档更新</span>
+    <div class="marq">
+      <span>本周新增 <b>42 条</b> 剧集条目档案 · 悬疑类《雾港拾遗》第 2 季全 8 集入库 · 纪录片《盐道》4K 修复版上线 · 11 月片单共收录 <b>186 部</b> 可查阅条目 · 新增“分季归档”筛选维度</span>
+      <span>本周新增 <b>42 条</b> 剧集条目档案 · 悬疑类《雾港拾遗》第 2 季全 8 集入库 · 纪录片《盐道》4K 修复版上线 · 11 月片单共收录 <b>186 部</b> 可查阅条目 · 新增“分季归档”筛选维度</span>
+    </div>
+  </div>
+</div>
+
+<!-- 吸顶页头 -->
+<header class="site-head">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="hsck91仓库 首页">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd35c"/><stop offset="1" stop-color="#4fc3a1"/>
+          </linearGradient>
+        </defs>
+        <rect x="3" y="6" width="34" height="28" rx="6" fill="none" stroke="url(#lg)" stroke-width="2.4"/>
+        <path d="M3 14h34" stroke="url(#lg)" stroke-width="2.4"/>
+        <path d="M12 6v8M20 6v8M28 6v8" stroke="url(#lg)" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="11" y="20" width="8" height="7" rx="1.6" fill="#f0b429" opacity=".85"/>
+        <rect x="22" y="20" width="7" height="7" rx="1.6" fill="#4fc3a1" opacity=".75"/>
+      </svg>
+      <span class="txt">hsck91<em>仓库</em></span>
+    </a>
+    <nav class="head-nav" id="headNav" aria-label="主导航">
+      <a href="#overview">领域概览</a>
+      <a href="#featured">精选条目</a>
+      <a href="#updates">更新动态</a>
+      <a href="#categories">分类归档</a>
+      <a href="#deep">深度解析</a>
+      <a href="#guide">观看指南</a>
+      <a href="#faq">常见问答</a>
+      <a href="#comments">用户评论</a>
+      <a href="#news">相关资讯</a>
+    </nav>
+    <div class="head-tools">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input type="search" id="siteSearch" placeholder="搜索条目 / 类型" aria-label="站内搜索条目">
+      </div>
+      <button class="btn-ghost menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="headNav">菜单</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- 首屏 -->
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="hero-badge"><i></i>影视资源归档 · 条目化整理 · 持续更新</span>
+        <h1><span>hsck91仓库</span></h1>
+        <p class="lead">把散落在各处的剧集、纪录片与类型片整理成<strong>可检索的条目档案</strong>：每一条都标注类型、季数、更新状态和可看性判断，方便你在开播前先判断值不值得追。</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#featured">浏览精选条目</a>
+          <a class="btn-line" href="#updates">查看本周更新</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>3,240</b>归档条目</div>
+          <div><b>186</b>11 月片单</div>
+          <div><b>42</b>本周新增</div>
+          <div><b>12</b>类型频道</div>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="shelf">
+          <div class="card-v"><img src="https://picsum.photos/seed/hsck-wugang01/400/600" alt="悬疑剧集雾港拾遗档案封面" width="400" height="600" loading="lazy"></div>
+          <div class="card-v"><img src="https://picsum.photos/seed/hsck-yandao02/400/600" alt="纪录片盐道修复版海报" width="400" height="600" loading="lazy"></div>
+          <div class="card-v"><img src="https://picsum.photos/seed/hsck-changan03/400/600" alt="古装剧长安夜行档案封面" width="400" height="600" loading="lazy"></div>
+          <div class="card-v"><img src="https://picsum.photos/seed/hsck-beiji04/400/600" alt="犯罪题材北极线剧照封面" width="400" height="600" loading="lazy"></div>
+          <div class="card-v"><img src="https://picsum.photos/seed/hsck-xiaozhen05/400/600" alt="生活剧小镇四季海报" width="400" height="600" loading="lazy"></div>
+          <div class="card-v"><img src="https://picsum.photos/seed/hsck-qihuan06/400/600" alt="奇幻剧星轨之外档案封面" width="400" height="600" loading="lazy"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="portal">
+
+      <!-- 左频道栏 -->
+      <aside class="channel-rail" aria-label="频道索引">
+        <h2>频道索引</h2>
+        <ul>
+          <li><a href="#categories" class="active">悬疑推理 <span>428</span></a></li>
+          <li><a href="#categories">古装历史 <span>316</span></a></li>
+          <li><a href="#categories">犯罪纪实 <span>274</span></a></li>
+          <li><a href="#categories">生活日常 <span>392</span></a></li>
+          <li><a href="#categories">科幻奇幻 <span>248</span></a></li>
+          <li><a href="#categories">纪录片 <span>205</span></a></li>
+          <li><a href="#categories">动画番剧 <span>341</span></a></li>
+          <li><a href="#categories">短剧微剧 <span>286</span></a></li>
+          <li><a href="#categories">海外剧集 <span>452</span></a></li>
+          <li><a href="#categories">经典修复 <span>198</span></a></li>
+        </ul>
+        <div class="rail-note">档案按“上线时间 + 分季结构 + 可看性标签”三维整理，便于横向比较同类条目。</div>
+      </aside>
+
+      <!-- 中主内容 -->
+      <div>
+        <!-- 1. 领域概览 -->
+        <section class="section" id="overview" style="padding-top:12px">
+          <div class="overview">
+            <h2>影视资源归档包含哪些方向</h2>
+            <p>hsck91仓库关注的不是单一平台片源，而是把一部作品拆成可比较的档案条目：它属于什么类型、有几季、更新到哪一集、适合什么观看场景、和同类作品差在哪里。目前归档覆盖十个主要方向——悬疑推理偏重结构设计与反转密度，古装历史看重服化道还原与史料取舍，犯罪纪实强调案件改编尺度，生活日常适合碎片时间，科幻奇幻则要区分硬设定与软幻想。纪录片与经典修复是近两年增长最快的两块，前者以自然、人文、社会观察为主，后者多集中在 90 年代至 00 年代初的胶片转数字版本。</p>
+            <p>从观看决策角度看，一个条目值不值得投入，通常取决于三件事：单集时长是否匹配你的可用时间、季与季之间是否连贯、以及前两集的信息密度。仓库把这些判断维度写成标签，而不是只给一个模糊评分，方便你按自己的偏好筛选。</p>
+            <div class="kv">
+              <div><b>10 类</b><span>主类型频道</span></div>
+              <div><b>3,240</b><span>已归档条目</span></div>
+              <div><b>42 条</b><span>本周新增档案</span></div>
+              <div><b>186 部</b><span>11 月可查阅片单</span></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. 精选条目 -->
+        <section class="section" id="featured">
+          <div class="section-head">
+            <div>
+              <h2>精选条目推荐</h2>
+              <p class="sub">按类型筛选，查看每个条目的具体看点、季数结构与可看性标签。</p>
+            </div>
+            <a class="more" href="#categories">全部分类 →</a>
+          </div>
+          <div class="filter-bar" id="filterBar" role="tablist" aria-label="类型筛选">
+            <button class="chip active" data-filter="all" role="tab" aria-selected="true">全部</button>
+            <button class="chip" data-filter="悬疑" role="tab" aria-selected="false">悬疑推理</button>
+            <button class="chip" data-filter="古装" role="tab" aria-selected="false">古装历史</button>
+            <button class="chip" data-filter="犯罪" role="tab" aria-selected="false">犯罪纪实</button>
+            <button class="chip" data-filter="生活" role="tab" aria-selected="false">生活日常</button>
+            <button class="chip" data-filter="科幻" role="tab" aria-selected="false">科幻奇幻</button>
+            <button class="chip" data-filter="纪录" role="tab" aria-selected="false">纪录片</button>
+          </div>
+          <div class="card-grid" id="cardGrid">
+            <article class="card" data-type="悬疑">
+              <div class="cover"><span class="score">9.1</span><img src="https://picsum.photos/seed/hsck-wugang11/400/300" alt="雾港拾遗第二季剧集条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">悬疑推理 · 剧集</div>
+                <h3><a href="#featured">雾港拾遗 第二季</a></h3>
+                <p class="desc">以港口旧案重启为主线，第二季把叙事重心从“谁是凶手”移到“证据为何消失”。全 8 集，单集 45 分钟，前两集节奏偏慢但信息量扎实。</p>
+                <div class="tags"><span>双线叙事</span><span>旧案重启</span><span>群像</span></div>
+                <div class="foot"><span>更新至 8 集</span><b>热度 9.4</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="古装">
+              <div class="cover"><span class="score">8.6</span><img src="https://picsum.photos/seed/hsck-changan12/400/300" alt="长安夜行古装剧条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">古装历史 · 剧集</div>
+                <h3><a href="#featured">长安夜行</a></h3>
+                <p class="desc">以唐代宵禁制度为切口展开的单元探案剧，每两集一案。服饰与市井细节还原度高，适合对制度史感兴趣的观众，案件本身推理强度中等。</p>
+                <div class="tags"><span>单元探案</span><span>唐代市井</span><span>服化道</span></div>
+                <div class="foot"><span>全 24 集完结</span><b>热度 8.9</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="犯罪">
+              <div class="cover"><span class="score">8.8</span><img src="https://picsum.photos/seed/hsck-beiji13/400/300" alt="北极线犯罪纪实剧条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">犯罪纪实 · 剧集</div>
+                <h3><a href="#featured">北极线</a></h3>
+                <p class="desc">改编自真实缉私案件，重点不在枪战而在取证流程。第 5 集起进入跨省协查，程序细节密度明显上升，适合偏好看“怎么查”的观众。</p>
+                <div class="tags"><span>真实改编</span><span>程序细节</span><span>缉私</span></div>
+                <div class="foot"><span>更新至 10 集</span><b>热度 8.7</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="生活">
+              <div class="cover"><span class="score">9.0</span><img src="https://picsum.photos/seed/hsck-xiaozhen14/400/300" alt="小镇四季生活剧条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">生活日常 · 剧集</div>
+                <h3><a href="#featured">小镇四季</a></h3>
+                <p class="desc">以南方小镇一家早餐店为中心，四季对应四组人物。单集 25 分钟，几乎无强冲突，适合晚间放松观看，第二季已确认续订。</p>
+                <div class="tags"><span>治愈</span><span>群像</span><span>短单集</span></div>
+                <div class="foot"><span>全 12 集完结</span><b>热度 9.2</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="科幻">
+              <div class="cover"><span class="score">8.3</span><img src="https://picsum.photos/seed/hsck-xinggui15/400/300" alt="星轨之外科幻剧条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">科幻奇幻 · 剧集</div>
+                <h3><a href="#featured">星轨之外</a></h3>
+                <p class="desc">硬设定向的太空站生存故事，前 3 集用大量技术细节建立规则，之后才开始出现人物冲突。喜欢逻辑推演的观众接受度高，追求快节奏的可能前段会劝退。</p>
+                <div class="tags"><span>硬科幻</span><span>封闭空间</span><span>规则设定</span></div>
+                <div class="foot"><span>更新至 6 集</span><b>热度 8.5</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="纪录">
+              <div class="cover"><span class="score">9.3</span><img src="https://picsum.photos/seed/hsck-yandao16/400/300" alt="盐道纪录片条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">纪录片 · 人文</div>
+                <h3><a href="#featured">盐道</a></h3>
+                <p class="desc">沿一条古盐运路线拍摄的四集人文纪录片，4K 修复版重新调色。第三集对盐工口述史的整理尤其完整，适合搭配地图一起看。</p>
+                <div class="tags"><span>人文地理</span><span>口述史</span><span>4K 修复</span></div>
+                <div class="foot"><span>全 4 集上线</span><b>热度 9.1</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="悬疑">
+              <div class="cover"><span class="score">8.4</span><img src="https://picsum.photos/seed/hsck-wuhao17/400/300" alt="无声证词悬疑剧条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">悬疑推理 · 剧集</div>
+                <h3><a href="#featured">无声证词</a></h3>
+                <p class="desc">以手语翻译协助办案为设定，案件本身不算复杂，看点在于沟通误差如何制造误导。适合喜欢心理博弈、对纯本格推理兴趣一般的观众。</p>
+                <div class="tags"><span>心理博弈</span><span>沟通误差</span><span>社会派</span></div>
+                <div class="foot"><span>全 16 集完结</span><b>热度 8.2</b></div>
+              </div>
+            </article>
+            <article class="card" data-type="古装">
+              <div class="cover"><span class="score">8.1</span><img src="https://picsum.photos/seed/hsck-jiangnan18/400/300" alt="江南织造古装剧条目封面" width="400" height="300" loading="lazy"></div>
+              <div class="body">
+                <div class="type">古装历史 · 剧集</div>
+                <h3><a href="#featured">江南织造</a></h3>
+                <p class="desc">以织造局为背景的行业剧，重心在工艺与账目之争而非宫斗。对手艺流程的呈现较细，节奏偏缓，适合喜欢慢热叙事的观众。</p>
+                <div class="tags"><span>行业剧</span><span>工艺细节</span><span>慢热</span></div>
+                <div class="foot"><span>更新至 14 集</span><b>热度 7.9</b></div>
+              </div>
+            </article>
+          </div>
+          <div class="empty-tip" id="emptyTip">没有匹配该类型的条目，试试切换其他分类。</div>
+        </section>
+
+        <!-- 3. 更新动态 -->
+        <section class="section" id="updates">
+          <div class="section-head">
+            <div>
+              <h2>最新更新与动态</h2>
+              <p class="sub">本周入库、上线与档案修订记录。</p>
+            </div>
+          </div>
+          <ul class="update-list">
+            <li><span class="dot"></span><div class="t">雾港拾遗 第二季<small>第 8 集上线，旧案证据链补全，档案页同步更新线索图</small></div><span class="time">11-28</span></li>
+            <li><span class="dot"></span><div class="t">盐道 4K 修复版<small>全 4 集入库，新增拍摄地地图与口述史文字整理</small></div><span class="time">11-28</span></li>
+            <li><span class="dot"></span><div class="t">北极线<small>第 10 集更新，跨省协查段落新增案情时间轴</small></div><span class="time">11-27</span></li>
+            <li><span class="dot"></span><div class="t">长安夜行<small>档案补全 24 集单元案件索引，可按案件类型跳转</small></div><span class="time">11-27</span></li>
+            <li><span class="dot"></span><div class="t">星轨之外<small>第 6 集上线，站内规则设定表同步修订</small></div><span class="time">11-26</span></li>
+            <li><span class="dot"></span><div class="t">小镇四季<small>第二季续订消息确认，档案标记为“待上线”</small></div><span class="time">11-26</span></li>
+            <li><span class="dot"></span><div class="t">无声证词<small>新增手语顾问访谈附录，解释三处关键沟通误差</small></div><span class="time">11-25</span></li>
+            <li><span class="dot"></span><div class="t">江南织造<small>第 14 集更新，织造工序图新增两处标注</small></div><span class="time">11-25</span></li>
+            <li><span class="dot"></span><div class="t">经典修复专区<small>新增 6 部 90 年代剧集的标清转高清版本档案</small></div><span class="time">11-24</span></li>
+            <li><span class="dot"></span><div class="t">分季归档筛选<small>新增“分季结构”维度，可按季数区间筛选条目</small></div><span class="time">11-24</span></li>
+          </ul>
+        </section>
+
+        <!-- 4. 分类入口 -->
+        <section class="section" id="categories">
+          <div class="section-head">
+            <div>
+              <h2>分类归档入口</h2>
+              <p class="sub">按类型进入对应频道，查看该类条目的完整档案列表。</p>
+            </div>
+          </div>
+          <div class="cat-grid">
+            <a class="cat-card" href="#featured"><h3>悬疑推理</h3><p>结构设计、反转密度、旧案重启题材</p><span class="cnt">428 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>古装历史</h3><p>制度细节、服化道还原、行业叙事</p><span class="cnt">316 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>犯罪纪实</h3><p>真实案件改编、取证流程、协查叙事</p><span class="cnt">274 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>生活日常</h3><p>治愈群像、短单集、晚间放松向</p><span class="cnt">392 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>科幻奇幻</h3><p>硬设定、封闭空间、规则推演</p><span class="cnt">248 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>纪录片</h3><p>自然人文、口述史、4K 修复</p><span class="cnt">205 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>动画番剧</h3><p>分季结构、原作改编、单集时长</p><span class="cnt">341 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>短剧微剧</h3><p>单集 10 分钟内、竖屏叙事、高密度</p><span class="cnt">286 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>海外剧集</h3><p>字幕版本、播出节奏、地域差异</p><span class="cnt">452 条档案</span></a>
+            <a class="cat-card" href="#featured"><h3>经典修复</h3><p>胶片转数字、画幅调整、版本对比</p><span class="cnt">198 条档案</span></a>
+          </div>
+        </section>
+
+        <!-- 5. 深度解析 -->
+        <section class="section" id="deep">
+          <div class="section-head">
+            <div>
+              <h2>深度解析：类型差异与判断维度</h2>
+              <p class="sub">从具体类型出发，说明同类条目之间真正的差别在哪。</p>
+            </div>
+          </div>
+          <div class="reading">
+            <h2>同类型作品为什么观感差异这么大</h2>
+            <div class="meta">更新于 2026-11-27 · 约 480 字 · 类型比较向</div>
+
+            <h3>悬疑推理：本格与社会派的分野</h3>
+            <p>悬疑类条目最容易踩坑的地方，是把“有反转”当成唯一标准。实际上本格派的重心在谜题结构是否公平——线索是否在解答前全部给出；社会派则更在意动机与环境的合理性，案件本身的诡计可能相当简单。《雾港拾遗》属于后者，它的证据链设计围绕“档案缺失”展开；《无声证词》同样偏社会派，但把沟通误差做成了误导装置。判断一部悬疑值不值得追，先看它前两集是否愿意把规则讲清楚，而不是一味堆悬念。</p>
+
+            <h3>古装历史：制度细节与情感线的配比</h3>
+            <p>古装条目的差异往往不在服化道精致程度，而在“制度”被当成背景还是当成推动力。《长安夜行》把宵禁制度做成了案件发生的条件，《江南织造》则把工艺与账目之争作为主线。前者适合喜欢单元结构、每案独立的观众；后者节奏更慢，但行业细节密度更高。若你对史料取舍敏感，可以优先看档案页里的“史实标注”标签，它记录了哪些情节属于改编。</p>
+
+            <h3>科幻奇幻：硬设定与软幻想的取舍</h3>
+            <p>硬设定作品会先建立一套可推演的规则，再用规则制造冲突；软幻想更依赖世界观氛围与人物关系。《星轨之外》把大量篇幅放在封闭空间的技术细节上，前段信息密度高但冲突少，属于典型的慢热硬设定。相反，若你更在意人物弧光，可以先看档案里的“人物驱动”标签，这类条目通常在前两集就有明确的情感钩子。</p>
+
+            <h3>判断一个条目值不值得投入的三个维度</h3>
+            <ul>
+              <li><b>单集时长与季数结构：</b>单集 25 分钟、全 12 集的条目，投入成本远低于单集 50 分钟、多季连载的作品，先确认自己有多少连续时间。</li>
+              <li><b>前两集信息密度：</b>愿意在前两集交代规则和人物关系的作品，通常后续更稳；只靠悬念硬撑的，容易在中段失速。</li>
+              <li><b>完结状态：</b>已完结条目适合一次性补完，连载中的条目要确认更新节奏是否稳定。</li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- 6. 观看指南 -->
+        <section class="section" id="guide">
+          <div class="section-head">
+            <div>
+              <h2>观看路径与消费指南</h2>
+              <p class="sub">按投入时间和观看场景，安排条目的观看顺序。</p>
+            </div>
+          </div>
+          <div class="steps">
+            <div class="step">
+              <h3>先按可用时间定类型</h3>
+              <p>只有碎片时间，优先看单集 25 分钟以内的生活日常或短剧；能连续投入两小时以上，再考虑单集 45 分钟以上的悬疑与犯罪题材。</p>
+            </div>
+            <div class="step">
+              <h3>用前两集做去留判断</h3>
+              <p>看前两集是否把规则和人物关系交代清楚。若两集后仍在铺悬念、没有给出任何可推演的信息，后续大概率依赖情绪而非结构。</p>
+            </div>
+            <div class="step">
+              <h3>横向比较同类条目</h3>
+              <p>同类型里挑两部对照看：一部偏结构、一部偏人物。比较它们在相同题材下的处理差异，比单看评分更能判断自己的偏好。</p>
+            </div>
+            <div class="step">
+              <h3>确认完结与更新节奏</h3>
+              <p>连载中的条目先看更新频率是否稳定。周更且已更新过半的，适合边追边看；刚开播的，建议等积累到 4 集以上再决定是否投入。</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. FAQ -->
+        <section class="section" id="faq">
+          <div class="section-head">
+            <div>
+              <h2>常见问答</h2>
+              <p class="sub">关于类型、更新节奏与选择顺序的常见疑问。</p>
+            </div>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>悬疑推理类剧集一般多久更新一次？</summary>
+              <div class="ans">国内平台多为每周更新 2—4 集，部分采用“首更 6 集 + 周更”的模式。档案页会标注更新节奏，连载中的条目建议先确认已更新集数是否过半，再决定是否开始追。</div>
+            </details>
+            <details>
+              <summary>本格推理和社会派悬疑有什么区别？</summary>
+              <div class="ans">本格派重心在谜题结构，线索要在解答前全部给出，强调公平性；社会派更在意动机与环境，诡计可能很简单，但人物处境复杂。《雾港拾遗》偏社会派，《无声证词》同样偏社会派但加入了沟通误差作为误导装置。</div>
+            </details>
+            <details>
+              <summary>第一次接触纪录片，从哪一类开始看比较好？</summary>
+              <div class="ans">建议从单集 40 分钟以内、共 4 集左右的人文类入手，比如《盐道》这类沿地理线索展开的作品，信息密度适中、结构清晰。自然类纪录片节奏更慢，适合睡前观看；社会观察类信息量大，适合有整块时间时看。</div>
+            </details>
+            <details>
+              <summary>古装剧里的史实标注是什么意思？</summary>
+              <div class="ans">档案页的史实标注会区分三类内容：有史料依据的制度与事件、合理虚构的情节、以及纯为戏剧效果改编的部分。对史料敏感的观众可以优先看标注完整的条目，避免把改编情节当成史实。</div>
+            </details>
+            <details>
+              <summary>硬科幻和软幻想怎么快速区分？</summary>
+              <div class="ans">看前两集是否先建立可推演的规则。硬设定会明确技术限制与运行逻辑，冲突由规则推导；软幻想更依赖世界观氛围和人物关系。《星轨之外》属于前者，前段信息密度高但冲突少，需要一点耐心。</div>
+            </details>
+            <details>
+              <summary>连载中的剧集，等完结再看还是边追边看？</summary>
+              <div class="ans">取决于更新节奏是否稳定。周更且已更新过半的，边追边看体验较好；刚开播、更新频率未确定的，建议等积累到 4 集以上再判断。已完结条目则适合一次性补完，避免情绪断层。</div>
+            </details>
+          </div>
+        </section>
+
+        <!-- 8. 用户评论 -->
+        <section class="section" id="comments">
+          <div class="section-head">
+            <div>
+              <h2>用户评论</h2>
+              <p class="sub">来自条目档案下的真实讨论摘录。</p>
+            </div>
+          </div>
+          <div class="comment-grid">
+            <div class="cmt"><div class="who"><span class="av" style="background:#f0b429">林</span><div><div class="name">林间有雾</div><div class="on">评论《雾港拾遗 第二季》</div></div></div><p>第二季把重心放在证据链上，比第一季耐看。第 6 集那段档案调取的戏，节奏控制得不错。</p><div class="like">有用 <b>128</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4fc3a1">陈</span><div><div class="name">陈默看片</div><div class="on">评论《盐道》</div></div></div><p>第三集的口述史整理很扎实，配合地图看更清楚。4K 修复后盐田的质感提升明显。</p><div class="like">有用 <b>96</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#5aa9e6">周</span><div><div class="name">周末补剧人</div><div class="on">评论《长安夜行》</div></div></div><p>单元结构友好，随便挑一集都能看。不过案件推理强度一般，更多是看市井细节。</p><div class="like">有用 <b>74</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#e06c75">苏</span><div><div class="name">苏打气泡</div><div class="on">评论《星轨之外》</div></div></div><p>前两集确实有点劝退，规则讲太多了。撑到第四集开始有冲突，后面好看起来。</p><div class="like">有用 <b>63</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#f0b429">何</span><div><div class="name">何处不相逢</div><div class="on">评论《北极线》</div></div></div><p>喜欢这种讲流程的，取证细节比枪战有意思。第 5 集跨省协查那段信息量很大。</p><div class="like">有用 <b>58</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4fc3a1">许</span><div><div class="name">许多多</div><div class="on">评论《小镇四季》</div></div></div><p>单集 25 分钟刚好，睡前看一集。四季对应四组人物的设计挺巧，第二季希望保持。</p><div class="like">有用 <b>54</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#5aa9e6">吴</span><div><div class="name">吴聊看看</div><div class="on">评论《无声证词》</div></div></div><p>社会派的路子，案件不难但沟通误差的设计有意思。手语顾问访谈附录加分。</p><div class="like">有用 <b>47</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#e06c75">郑</span><div><div class="name">郑在追剧</div><div class="on">评论《江南织造》</div></div></div><p>节奏是真的慢，但织造工序那段拍得细。对行业剧有耐心的可以看，冲着宫斗来的会失望。</p><div class="like">有用 <b>41</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#f0b429">冯</span><div><div class="name">冯唐易老</div><div class="on">评论悬疑频道</div></div></div><p>档案里的“前两集信息密度”标签挺实用，帮我避开了两部靠悬念硬撑的剧。</p><div class="like">有用 <b>38</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4fc3a1">钱</span><div><div class="name">钱塘小舟</div><div class="on">评论纪录片频道</div></div></div><p>自然类和社会观察类分开标注这点不错，找片效率高了不少。</p><div class="like">有用 <b>33</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#5aa9e6">韩</span><div><div class="name">韩梅梅</div><div class="on">评论《北极线》</div></div></div><p>整体不错，就是第 8 集节奏突然慢下来，感觉剪掉半集也不影响主线。</p><div class="like">有用 <b>29</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#e06c75">尤</span><div><div class="name">尤加利叶</div><div class="on">评论《雾港拾遗 第二季》</div></div></div><p>群像戏处理得好，配角不是工具人。希望第三季能保持这个水准。</p><div class="like">有用 <b>26</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#f0b429">沈</span><div><div class="name">沈同学</div><div class="on">评论《星轨之外》</div></div></div><p>规则设定表挺有用的，看的时候对着表推演，代入感强很多。</p><div class="like">有用 <b>22</b></div></div>
+            <div class="cmt"><div class="who"><span class="av" style="background:#4fc3a1">曹</span><div><div class="name">曹小满</div><div class="on">评论《小镇四季》</div></div></div><p>没什么强冲突，但就是愿意一直看下去。早餐店的场景拍得很有生活气。</p><div class="like">有用 <b>19</b></div></div>
+          </div>
+        </section>
+
+        <!-- 9. 相关资讯 -->
+        <section class="section" id="news">
+          <div class="section-head">
+            <div>
+              <h2>相关资讯</h2>
+              <p class="sub">条目上线、类型趋势与档案规则调整。</p>
+            </div>
+          </div>
+          <div class="news-grid">
+            <article class="news">
+              <img src="https://picsum.photos/seed/hsck-news01/400/600" alt="雾港拾遗第二季收官资讯配图" width="400" height="600" loading="lazy">
+              <div class="nbody"><span class="date">2026-11-28</span><h3><a href="#news">《雾港拾遗》第二季收官，档案页补全证据线索图</a></h3><p>全 8 集上线完毕，档案同步增加人物关系与证据链两张对照图。</p></div>
+            </article>
+            <article class="news">
+              <img src="https://picsum.photos/seed/hsck-news02/400/600" alt="盐道4K修复版上线资讯配图" width="400" height="600" loading="lazy">
+              <div class="nbody"><span class="date">2026-11-27</span><h3><a href="#news">纪录片《盐道》4K 修复版上线，新增拍摄地地图</a></h3><p>调色重新处理，第三集口述史配文字整理，可按章节跳转。</p></div>
+            </article>
+            <article class="news">
+              <img src="https://picsum.photos/seed/hsck-news03/400/600" alt="分季归档筛选上线资讯配图" width="400" height="600" loading="lazy">
+              <div class="nbody"><span class="date">2026-11-24</span><h3><a href="#news">档案新增“分季结构”筛选维度</a></h3><p>可按季数区间筛选条目，方便比较单季完结与多季连载的投入成本。</p></div>
+            </article>
+            <article class="news">
+              <img src="https://picsum.photos/seed/hsck-news04/400/600" alt="经典修复专区新增条目资讯配图" width="400" height="600" loading="lazy">
+              <div class="nbody"><span class="date">2026-11-23</span><h3><a href="#news">经典修复专区新增 6 部 90 年代剧集档案</a></h3><p>包含画幅调整说明与版本对比，标注了哪些镜头经过重新修复。</p></div>
+            </article>
+            <article class="news">
+              <img src="https://picsum.photos/seed/hsck-news05/400/600" alt="悬疑类条目增长趋势资讯配图" width="400" height="600" loading="lazy">
+              <div class="nbody"><span class="date">2026-11-21</span><h3><a href="#news">11 月悬疑类条目增长 18%，社会派占比上升</a></h3><p>本月新入库悬疑条目中，社会派与旧案重启题材合计超过六成。</p></div>
+            </article>
+            <article class="news">
+              <img src="https://picsum.photos/seed/hsck-news06/400/600" alt="短剧微剧频道归档规则调整资讯配图" width="400" height="600" loading="lazy">
+              <div class="nbody"><span class="date">2026-11-19</span><h3><a href="#news">短剧微剧频道调整归档规则，按单集时长分组</a></h3><p>新增 10 分钟内与 10—20 分钟两组，便于按碎片时间筛选。</p></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 10. 相关推荐 -->
+        <section class="section" id="related">
+          <div class="section-head">
+            <div>
+              <h2>相关推荐方向</h2>
+              <p class="sub">从当前条目延伸出去的类型与题材方向。</p>
+            </div>
+          </div>
+          <div class="rel-tags">
+            <a href="#featured">旧案重启题材 <span>38 条</span></a>
+            <a href="#featured">单元探案结构 <span>52 条</span></a>
+            <a href="#featured">真实案件改编 <span>44 条</span></a>
+            <a href="#featured">封闭空间叙事 <span>27 条</span></a>
+            <a href="#featured">人文地理纪录片 <span>61 条</span></a>
+            <a href="#featured">行业剧与制度细节 <span>33 条</span></a>
+            <a href="#featured">4K 修复版本对比 <span>19 条</span></a>
+            <a href="#featured">短单集治愈向 <span>46 条</span></a>
+          </div>
+        </section>
+
+        <!-- 11. 补充板块：条目时间线 -->
+        <section class="section" id="timeline">
+          <div class="section-head">
+            <div>
+              <h2>条目归档时间线</h2>
+              <p class="sub">近一周主要条目的入库与修订节点。</p>
+            </div>
+          </div>
+          <ol class="timeline">
+            <li><span class="d">11-28</span><h4>《雾港拾遗 第二季》全 8 集入库</h4><p>同步补全证据线索图与人物关系表，标记为“已完结”。</p></li>
+            <li><span class="d">11-27</span><h4>《盐道》4K 修复版上线</h4><p>新增拍摄地地图、口述史文字整理与章节跳转。</p></li>
+            <li><span class="d">11-26</span><h4>《星轨之外》第 6 集更新</h4><p>站内规则设定表修订，补充封闭空间资源分配条目。</p></li>
+            <li><span class="d">11-25</span><h4>《无声证词》新增手语顾问访谈附录</h4><p>解释三处关键沟通误差的设计意图。</p></li>
+            <li><span class="d">11-24</span><h4>分季归档筛选维度上线</h4><p>支持按季数区间筛选，覆盖全部 3,240 条档案。</p></li>
+          </ol>
+        </section>
+      </div>
+
+      <!-- 右辅助栏 -->
+      <aside class="side-rail" aria-label="辅助信息">
+        <div class="side-card">
+          <h3>本周热度榜</h3>
+          <ol class="rank-list">
+            <li><a href="#featured">雾港拾遗 第二季<span class="meta">悬疑 · 热度 9.4</span></a></li>
+            <li><a href="#featured">小镇四季<span class="meta">生活 · 热度 9.2</span></a></li>
+            <li><a href="#featured">盐道<span class="meta">纪录片 · 热度 9.1</span></a></li>
+            <li><a href="#featured">长安夜行<span class="meta">古装 · 热度 8.9</span></a></li>
+            <li><a href="#featured">北极线<span class="meta">犯罪 · 热度 8.7</span></a></li>
+            <li><a href="#featured">星轨之外<span class="meta">科幻 · 热度 8.5</span></a></li>
+            <li><a href="#featured">无声证词<span class="meta">悬疑 · 热度 8.2</span></a></li>
+            <li><a href="#featured">江南织造<span class="meta">古装 · 热度 7.9</span></a></li>
+          </ol>
+        </div>
+        <div class="side-card">
+          <h3>档案更新流</h3>
+          <ul class="update-flow">
+            <li><b>雾港拾遗</b> 第 8 集上线</li>
+            <li><b>盐道</b> 4K 修复版入库</li>
+            <li><b>北极线</b> 第 10 集更新</li>
+            <li><b>长安夜行</b> 案件索引补全</li>
+            <li><b>星轨之外</b> 规则表修订</li>
+            <li><b>小镇四季</b> 第二季续订</li>
+            <li><b>无声证词</b> 访谈附录新增</li>
+          </ul>
+        </div>
+        <div class="side-card">
+          <h3>归档说明</h3>
+          <p style="font-size:12px;color:var(--text-mute);line-height:1.75;margin:0">条目档案按类型、季数结构、更新状态与可看性标签整理，评分与热度为社区综合参考值，随更新动态调整。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<!-- 页尾 -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <rect x="3" y="6" width="34" height="28" rx="6" fill="none" stroke="#f0b429" stroke-width="2.4"/>
+            <path d="M3 14h34" stroke="#f0b429" stroke-width="2.4"/>
+            <path d="M12 6v8M20 6v8M28 6v8" stroke="#f0b429" stroke-width="2.4" stroke-linecap="round"/>
+            <rect x="11" y="20" width="8" height="7" rx="1.6" fill="#f0b429" opacity=".85"/>
+            <rect x="22" y="20" width="7" height="7" rx="1.6" fill="#4fc3a1" opacity=".75"/>
+          </svg>
+          <span class="txt">hsck91<em>仓库</em></span>
+        </a>
+        <p>影视资源归档与条目化整理，覆盖剧集、纪录片与类型片，提供更新动态、类型比较与观看路径参考。</p>
+      </div>
+      <div class="foot-col">
+        <h4>频道入口</h4>
+        <ul>
+          <li><a href="#categories">悬疑推理</a></li>
+          <li><a href="#categories">古装历史</a></li>
+          <li><a href="#categories">犯罪纪实</a></li>
+          <li><a href="#categories">生活日常</a></li>
+          <li><a href="#categories">科幻奇幻</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>内容栏目</h4>
+        <ul>
+          <li><a href="#featured">精选条目</a></li>
+          <li><a href="#updates">更新动态</a></li>
+          <li><a href="#deep">深度解析</a></li>
+          <li><a href="#guide">观看指南</a></li>
+          <li><a href="#timeline">归档时间线</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>帮助与说明</h4>
+        <ul>
+          <li><a href="#faq">常见问答</a></li>
+          <li><a href="#comments">用户评论</a></li>
+          <li><a href="#news">相关资讯</a></li>
+          <li><a href="#related">延伸方向</a></li>
+          <li><a href="#overview">领域概览</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 hsck91仓库 · 内容为条目化整理与社区讨论摘录，评分与热度为示例参考值。</span>
+      <span>数据截至 2026-11-29 · 全部条目导航均为页内锚点</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // 移动菜单
+  var toggle=document.getElementById('menuToggle');
+  var nav=document.getElementById('headNav');
+  if(toggle&&nav){
+    toggle.addEventListener('click',function(){
+      var open=nav.classList.toggle('open');
+      toggle.setAttribute('aria-expanded',open?'true':'false');
+    });
+    nav.addEventListener('click',function(e){
+      if(e.target.tagName==='A'){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}
+    });
+  }
+
+  // 类型筛选
+  var bar=document.getElementById('filterBar');
+  var grid=document.getElementById('cardGrid');
+  var empty=document.getElementById('emptyTip');
+  if(bar&&grid){
+    var cards=Array.prototype.slice.call(grid.querySelectorAll('.card'));
+    bar.addEventListener('click',function(e){
+      var btn=e.target.closest('.chip');
+      if(!btn)return;
+      bar.querySelectorAll('.chip').forEach(function(c){
+        c.classList.remove('active');c.setAttribute('aria-selected','false');
+      });
+      btn.classList.add('active');btn.setAttribute('aria-selected','true');
+      var f=btn.getAttribute('data-filter');
+      var shown=0;
+      cards.forEach(function(card){
+        var match=(f==='all')||card.getAttribute('data-type')===f;
+        card.style.display=match?'':'none';
+        if(match)shown++;
+      });
+      if(empty)empty.style.display=shown?'none':'block';
+    });
+  }
+
+  // 站内搜索
+  var search=document.getElementById('siteSearch');
+  if(search&&grid){
+    search.addEventListener('input',function(){
+      var q=search.value.trim().toLowerCase();
+      var shown=0;
+      cards.forEach(function(card){
+        var txt=card.textContent.toLowerCase();
+        var match=!q||txt.indexOf(q)>-1;
+        card.style.display=match?'':'none';
+        if(match)shown++;
+      });
+      if(empty){
+        empty.style.display=shown?'none':'block';
+        empty.textContent=q?'没有找到匹配“'+search.value.trim()+'”的条目，试试其他关键词。':'没有匹配该类型的条目，试试切换其他分类。';
+      }
+    });
+  }
+})();
+</script>
+</body>
+              </html>
